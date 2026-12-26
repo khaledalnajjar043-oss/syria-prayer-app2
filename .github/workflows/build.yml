@@ -8,6 +8,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip project
         run: unzip -o syria-prayer-app-fixed.zip -x ".github/*"
+      - name: Mushaf
+        run: |
+          sudo apt-get update && sudo apt-get install -y poppler-utils
+          python3 prepare_mushaf.py
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -24,7 +28,7 @@ jobs:
       - name: Build
         run: |
           set -o pipefail
-          buildozer -v android debug 2>&1 | tee build.log
+          buildozer -v android debug < <(yes) 2>&1 | tee build.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
